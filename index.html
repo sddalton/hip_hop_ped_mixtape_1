@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher's Mix Vol. 1 — Hip Hop Lesson Plan Playlist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Barlow+Semi+Condensed:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     TOKENS — the whole palette lives here. Change these five
+     colors and the entire site re-themes itself.
+     ============================================================ */
+  :root{
+    --ink:#17130f;        /* near-black, warm */
+    --paper:#efe3c6;      /* cassette-label cream */
+    --paper-dim:#e2d3ac;
+    --red:#d5282c;        /* marker red */
+    --gold:#e8a222;       /* boombox gold */
+    --teal:#1c7c72;       /* spray-paint teal */
+    --line: rgba(23,19,15,0.18);
+    --shadow-hard: 6px 6px 0 var(--ink);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 1px 1px, rgba(255,255,255,0.05) 1px, transparent 1px) 0 0/3px 3px,
+      var(--ink);
+    color:var(--paper);
+    font-family:'Barlow Semi Condensed', sans-serif;
+    font-size:18px;
+    line-height:1.5;
+  }
+  h1,h2,h3{font-family:'Bungee', system-ui, sans-serif; margin:0; letter-spacing:0.5px;}
+  .mono{font-family:'Space Mono', monospace;}
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+
+  .wrap{max-width:1000px; margin:0 auto; padding:0 20px;}
+
+  /* ============================================================
+     HERO — cassette tape signature element
+     ============================================================ */
+  .hero{
+    padding:64px 0 48px;
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 14px),
+      var(--ink);
+    border-bottom:6px solid var(--gold);
+    position:relative;
+    overflow:hidden;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Space Mono', monospace;
+    font-size:13px; letter-spacing:2px; text-transform:uppercase;
+    color:var(--ink); background:var(--gold);
+    padding:5px 12px; border-radius:2px; transform:rotate(-2deg);
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 7vw, 4.6rem);
+    color:var(--paper);
+    text-shadow: 3px 3px 0 var(--red), 6px 6px 0 var(--ink);
+    margin:18px 0 10px;
+    line-height:1.02;
+  }
+  .hero p.lede{
+    max-width:60ch; color:var(--paper-dim); font-size:1.15rem;
+  }
+
+  /* cassette */
+  .cassette{
+    margin-top:40px;
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:10px;
+    border:3px solid var(--ink);
+    box-shadow:var(--shadow-hard);
+    padding:22px 24px 18px;
+    max-width:520px;
+    position:relative;
+  }
+  .cassette::before{
+    content:"SIDE A / SIDE B";
+    position:absolute; top:-13px; left:20px;
+    background:var(--red); color:var(--paper);
+    font-family:'Space Mono',monospace; font-size:11px; letter-spacing:2px;
+    padding:3px 10px; border:2px solid var(--ink);
+  }
+  .reels{display:flex; justify-content:space-between; align-items:center; margin:14px 10px 6px;}
+  .reel{
+    width:64px; height:64px; border-radius:50%;
+    background:
+      radial-gradient(circle at center, var(--ink) 0 8px, transparent 9px),
+      repeating-conic-gradient(var(--ink) 0 8deg, transparent 8deg 45deg);
+    border:3px solid var(--ink);
+    animation: spin 4s linear infinite;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .tape-window{
+    flex:1; height:34px; margin:0 14px;
+    background:repeating-linear-gradient(90deg, var(--ink) 0 3px, transparent 3px 7px);
+    opacity:0.55; border-radius:3px;
+  }
+  .cassette-label{
+    text-align:center; font-family:'Bungee'; font-size:1.05rem;
+    margin-top:10px; letter-spacing:1px;
+  }
+  .cassette-sub{
+    text-align:center; font-family:'Space Mono'; font-size:12px;
+    color:var(--red); margin-top:2px;
+  }
+  @media (prefers-reduced-motion: reduce){ .reel{ animation:none; } }
+
+  /* ============================================================
+     FILTER CHIPS
+     ============================================================ */
+  .filters{
+    padding:26px 0; border-bottom:1px dashed var(--line);
+  }
+  .filters-label{
+    font-family:'Space Mono'; font-size:13px; letter-spacing:2px;
+    text-transform:uppercase; color:var(--gold); margin-bottom:10px; display:block;
+  }
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    font-family:'Space Mono'; font-size:13px;
+    background:transparent; color:var(--paper);
+    border:2px solid var(--paper-dim); border-radius:999px;
+    padding:6px 14px; cursor:pointer; transition:all .15s ease;
+  }
+  .chip:hover{border-color:var(--gold);}
+  .chip.active{
+    background:var(--gold); border-color:var(--gold); color:var(--ink); font-weight:700;
+  }
+
+  /* ============================================================
+     TRACKLIST
+     ============================================================ */
+  .side{padding:44px 0 10px;}
+  .side-title{
+    display:flex; align-items:baseline; gap:14px; margin-bottom:22px;
+  }
+  .side-title .tag{
+    background:var(--red); color:var(--paper); font-family:'Bungee'; font-size:0.85rem;
+    padding:4px 10px; transform:skewX(-8deg);
+  }
+  .side-title h2{font-size:1.7rem; color:var(--paper);}
+
+  .track{
+    display:grid; grid-template-columns:110px 1fr; gap:20px;
+    background:var(--paper); color:var(--ink);
+    border:3px solid var(--ink); border-radius:8px;
+    box-shadow:var(--shadow-hard);
+    padding:18px; margin-bottom:26px;
+  }
+  .track-num{
+    font-family:'Bungee'; font-size:2.4rem; color:var(--red);
+    line-height:1; align-self:start;
+  }
+  .track-media{
+    position:relative; border:3px solid var(--ink); border-radius:6px; overflow:hidden;
+    aspect-ratio:16/9; background:#000; cursor:pointer;
+  }
+  .track-media img{width:100%; height:100%; object-fit:cover;}
+  .track-media iframe{width:100%; height:100%; border:0;}
+  .play-badge{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    background:rgba(23,19,15,0.35);
+  }
+  .play-badge span{
+    width:0; height:0; border-top:12px solid transparent; border-bottom:12px solid transparent;
+    border-left:20px solid var(--gold); filter:drop-shadow(2px 2px 0 var(--ink));
+  }
+  .track-body{grid-column:1 / -1;}
+  .track-head{display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:6px; margin-bottom:6px;}
+  .track-title{font-family:'Bungee'; font-size:1.15rem;}
+  .track-artist{font-family:'Space Mono'; font-size:13px; color:var(--teal); font-weight:700;}
+  .track-year{font-family:'Space Mono'; font-size:12px; color:var(--ink); opacity:0.55;}
+
+  .lesson-note{
+    background:var(--paper-dim); border-left:4px solid var(--red);
+    padding:12px 14px; margin-top:10px; border-radius:0 6px 6px 0;
+    font-size:0.98rem;
+  }
+  .lesson-note strong{font-family:'Space Mono'; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--red); display:block; margin-bottom:4px;}
+
+  .tag-row{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;}
+  .tag-pill{
+    font-family:'Space Mono'; font-size:11px; letter-spacing:0.5px;
+    background:var(--teal); color:var(--paper); padding:3px 9px; border-radius:999px;
+  }
+
+  @media (min-width:560px){
+    .track{grid-template-columns:220px 1fr;}
+    .track-media{grid-row:span 2;}
+    .track-body{grid-column:2; }
+  }
+
+  .empty-state{
+    font-family:'Space Mono'; color:var(--paper-dim); padding:30px 0; text-align:center;
+  }
+
+  /* ============================================================
+     FOOTER / HOW TO EDIT
+     ============================================================ */
+  footer{
+    border-top:6px solid var(--gold); margin-top:50px; padding:40px 0 60px;
+    background:repeating-linear-gradient(135deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 14px);
+  }
+  footer h3{color:var(--gold); font-size:1.2rem; margin-bottom:12px;}
+  footer p, footer li{color:var(--paper-dim); font-size:0.95rem;}
+  footer ol{padding-left:20px;}
+  footer code{
+    font-family:'Space Mono'; background:rgba(255,255,255,0.08); padding:2px 6px; border-radius:3px; color:var(--gold);
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Est. free hosting friendly</span>
+    <h1>Teacher's&nbsp;Mix<br>Vol. 1</h1>
+    <p class="lede">A hip hop playlist for the classroom — golden-era tracks, YouTube links, and notes on how to actually use each one in a lesson plan.</p>
+
+    <div class="cassette" aria-hidden="true">
+      <div class="reels">
+        <div class="reel"></div>
+        <div class="tape-window"></div>
+        <div class="reel"></div>
+      </div>
+      <div class="cassette-label">CLASSROOM CLASSICS</div>
+      <div class="cassette-sub">NOT FOR RESALE • DUB A COPY</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="filters">
+    <span class="filters-label">Filter by lesson theme</span>
+    <div class="chips" id="chipRow"></div>
+  </section>
+
+  <div id="sides"></div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <h3>✏️ How to update this page</h3>
+    <p>You don't need to touch any of the design. Everything on the page is generated from one list near the top of the file's code, called <code>PLAYLIST</code>.</p>
+    <ol>
+      <li>Open <code>classroom-mixtape.html</code> in any text editor (TextEdit, Notepad, VS Code, etc.).</li>
+      <li>Find the section that starts with <code>const PLAYLIST = [</code>.</li>
+      <li>Copy one existing track entry (the part between <code>{</code> and <code>}</code>), paste it as a new item, and change the title, artist, year, YouTube ID, tags, and lesson note.</li>
+      <li>Save the file and re-upload it wherever it's hosted.</li>
+    </ol>
+    <p>The <strong>YouTube ID</strong> is the part of a YouTube URL after <code>watch?v=</code> — for <code>youtube.com/watch?v=abc123</code>, the ID is <code>abc123</code>.</p>
+    <p>To host it for free: drag the file into <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">Netlify Drop</a>, upload it to a <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a> repo, or use <a href="https://neocities.org/" target="_blank" rel="noopener">Neocities</a>. All three are free and don't require a server.</p>
+  </div>
+</footer>
+
+<script>
+/* ================================================================
+   ✏️  EDIT YOUR PLAYLIST HERE  ✏️
+   ----------------------------------------------------------------
+   Add, remove, or reorder tracks by editing this array. Every
+   track needs these fields:
+
+   side        "A" or "B"  — which side of the mixtape it lives on
+   title       Song title
+   artist      Artist name
+   year        Release year (a number)
+   youtubeId   The ID from the YouTube URL (after watch?v=)
+   tags        Array of short lesson-theme labels, e.g. ["sampling"]
+   lesson      Your note on how to use the song in a lesson plan
+
+   The page rebuilds itself automatically from this list — no
+   other part of the file needs to change.
+================================================================ */
+const PLAYLIST = [
+  {
+    side: "A",
+    title: "Children's Story",
+    artist: "Slick Rick",
+    year: 1988,
+    youtubeId: "HjNTu8jdukA",
+    tags: ["storytelling", "poetic devices"],
+    lesson: "A tight, complete narrative arc in under four minutes — great for teaching plot structure, foreshadowing, and the unreliable narrator. Have students diagram exposition, rising action, and consequence, then compare to a print short story unit."
+  },
+  {
+    side: "A",
+    title: "The Message",
+    artist: "Grandmaster Flash & the Furious Five",
+    year: 1982,
+    youtubeId: "gYMkEMCHtJ4",
+    tags: ["social commentary", "history", "imagery"],
+    lesson: "Pairs well with a unit on 1980s urban policy or the New York City fiscal crisis. Ask students to pull out concrete images (broken glass, rats, roaches) and discuss how specific detail builds an argument more effectively than abstraction."
+  },
+  {
+    side: "A",
+    title: "Can I Kick It?",
+    artist: "A Tribe Called Quest",
+    year: 1990,
+    youtubeId: "O3pyCGnZzYA",
+    tags: ["sampling", "jazz-rap", "music theory"],
+    lesson: "Built on a Lou Reed bassline — a ready-made entry point for teaching sampling, interpolation, and copyright/credit in music. Have students find and compare the original 'Walk on the Wild Side' bassline before and after it's flipped."
+  },
+  {
+    side: "A",
+    title: "Me Myself and I",
+    artist: "De La Soul",
+    year: 1989,
+    youtubeId: "zR9AlcgL6_0",
+    tags: ["identity", "tone"],
+    lesson: "Useful for a unit on identity and audience expectation — the group pushes back on being boxed in as 'hippies' of hip hop. Good discussion starter on how artists resist labels, and how tone/persona can be a rhetorical choice."
+  },
+  {
+    side: "B",
+    title: "Fight the Power",
+    artist: "Public Enemy",
+    year: 1989,
+    youtubeId: "mmo3HFa2vjg",
+    tags: ["rhetoric", "civil rights", "history"],
+    lesson: "Written for Spike Lee's Do the Right Thing — strong pairing with a civil rights history unit or a rhetoric lesson on repetition and call-to-action language. Ask students to identify specific historical references and research each one."
+  },
+  {
+    side: "B",
+    title: "U.N.I.T.Y.",
+    artist: "Queen Latifah",
+    year: 1993,
+    youtubeId: "f8cHxydDb7o",
+    tags: ["gender", "social commentary", "call and response"],
+    lesson: "Direct, confrontational, and built around a repeated question-and-answer hook. Strong text for a gender studies or media literacy unit on respect and representation — analyze the call-and-response structure as a rhetorical device."
+  }
+];
+
+/* ================================================================
+   Rendering — you shouldn't need to edit anything below this line.
+================================================================ */
+const sidesWrap = document.getElementById('sides');
+const chipRow = document.getElementById('chipRow');
+let activeTag = null;
+
+function allTags(){
+  const t = new Set();
+  PLAYLIST.forEach(tr => tr.tags.forEach(tag => t.add(tag)));
+  return [...t].sort();
+}
+
+function renderChips(){
+  chipRow.innerHTML = '';
+  const allChip = document.createElement('button');
+  allChip.className = 'chip' + (activeTag === null ? ' active' : '');
+  allChip.textContent = 'All songs';
+  allChip.onclick = () => { activeTag = null; renderChips(); renderTracks(); };
+  chipRow.appendChild(allChip);
+
+  allTags().forEach(tag => {
+    const chip = document.createElement('button');
+    chip.className = 'chip' + (activeTag === tag ? ' active' : '');
+    chip.textContent = tag;
+    chip.onclick = () => { activeTag = (activeTag === tag ? null : tag); renderChips(); renderTracks(); };
+    chipRow.appendChild(chip);
+  });
+}
+
+function trackCard(track, indexInSide){
+  const card = document.createElement('article');
+  card.className = 'track';
+
+  const num = document.createElement('div');
+  num.className = 'track-num mono';
+  num.textContent = String(indexInSide).padStart(2, '0');
+  card.appendChild(num);
+
+  const media = document.createElement('div');
+  media.className = 'track-media';
+  media.innerHTML = `
+    <img src="https://img.youtube.com/vi/${track.youtubeId}/hqdefault.jpg" alt="${track.title} thumbnail" loading="lazy">
+    <div class="play-badge"><span></span></div>
+  `;
+  media.addEventListener('click', () => {
+    media.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${track.youtubeId}?autoplay=1" title="${track.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+  }, { once:true });
+  card.appendChild(media);
+
+  const body = document.createElement('div');
+  body.className = 'track-body';
+  body.innerHTML = `
+    <div class="track-head">
+      <div>
+        <div class="track-title">${track.title}</div>
+        <div class="track-artist">${track.artist}</div>
+      </div>
+      <div class="track-year mono">${track.year}</div>
+    </div>
+    <div class="lesson-note">
+      <strong>For the classroom</strong>
+      ${track.lesson}
+    </div>
+    <div class="tag-row">
+      ${track.tags.map(t => `<span class="tag-pill">${t}</span>`).join('')}
+    </div>
+  `;
+  card.appendChild(body);
+
+  return card;
+}
+
+function renderTracks(){
+  sidesWrap.innerHTML = '';
+  ['A','B'].forEach(sideLetter => {
+    const tracks = PLAYLIST
+      .map((t, i) => ({...t, _i:i}))
+      .filter(t => t.side === sideLetter)
+      .filter(t => activeTag === null || t.tags.includes(activeTag));
+
+    if (tracks.length === 0) return;
+
+    const section = document.createElement('section');
+    section.className = 'side';
+    section.innerHTML = `<div class="side-title"><span class="tag">SIDE ${sideLetter}</span><h2>${sideLetter === 'A' ? 'The Craft' : 'The Message'}</h2></div>`;
+
+    tracks.forEach((track, i) => section.appendChild(trackCard(track, i+1)));
+    sidesWrap.appendChild(section);
+  });
+
+  if (sidesWrap.children.length === 0) {
+    sidesWrap.innerHTML = '<p class="empty-state">No tracks match that filter yet — add one to the PLAYLIST list in the code.</p>';
+  }
+}
+
+renderChips();
+renderTracks();
+</script>
+
+</body>
+</html>
